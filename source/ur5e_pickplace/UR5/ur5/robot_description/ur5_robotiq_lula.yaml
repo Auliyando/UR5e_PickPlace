@@ -1,0 +1,196 @@
+# The robot description defines the generalized coordinates and how to map those
+# to the underlying URDF dofs.
+
+api_version: 1.0
+
+# Defines the generalized coordinates. Each generalized coordinate is assumed
+# to have an entry in the URDF.
+# Lula will only use these joints to control the robot position.
+cspace:
+    - shoulder_pan_joint
+    - shoulder_lift_joint
+    - elbow_joint
+    - wrist_1_joint
+    - wrist_2_joint
+    - wrist_3_joint
+default_q: [
+    -0.0,-1.5708,1.5708,-1.5708,-1.5708,0.0
+]
+
+acceleration_limits: [
+   10,10,10,10,10,10
+]
+
+jerk_limits: [
+   10000,10000,10000,10000,10000,10000
+]
+
+# Most dimensions of the cspace have a direct corresponding element
+# in the URDF. This list of rules defines how unspecified coordinates
+# should be extracted or how values in the URDF should be overwritten.
+
+cspace_to_urdf_rules:
+    - {name: robotiq_85_left_inner_knuckle_joint, rule: fixed, value: -1e-04}
+    - {name: robotiq_85_right_inner_knuckle_joint, rule: fixed, value: -1e-04}
+    - {name: robotiq_85_left_knuckle_joint, rule: fixed, value: 0.0}
+    - {name: robotiq_85_right_knuckle_joint, rule: fixed, value: -1e-04}
+    - {name: robotiq_85_left_finger_tip_joint, rule: fixed, value: 1e-04}
+    - {name: robotiq_85_right_finger_tip_joint, rule: fixed, value: 1e-04}
+
+# Lula uses collision spheres to define the robot geometry in order to avoid
+# collisions with external obstacles.  If no spheres are specified, Lula will
+# not be able to avoid obstacles.
+
+collision_spheres:
+  - base_link:
+    - "center": [0.008, -0.015, 0.06]
+      "radius": 0.10011
+    - "center": [0.14, 0.004, 0.05]
+      "radius": 0.08942
+    - "center": [-0.081, 0.127, 0.05]
+      "radius": 0.08942
+    - "center": [-0.147, 0.031, 0.05]
+      "radius": 0.08942
+    - "center": [0.047, 0.096, 0.05]
+      "radius": 0.08942
+    - "center": [0.039, -0.127, 0.05]
+      "radius": 0.08942
+    - "center": [-0.086, -0.088, 0.05]
+      "radius": 0.08942
+    - "center": [0.125, -0.086, 0.052]
+      "radius": 0.08773
+    - "center": [-0.062, 0.026, 0.05]
+      "radius": 0.08998
+    - "center": [0.109, 0.092, 0.05]
+      "radius": 0.08942
+    - "center": [-0.047, -0.145, 0.048]
+      "radius": 0.08773
+    - "center": [0.017, 0.138, 0.05]
+      "radius": 0.08942
+    - "center": [-0.129, -0.033, 0.05]
+      "radius": 0.08942
+    - "center": [0.085, -0.002, 0.05]
+      "radius": 0.08942
+    - "center": [-0.024, 0.078, 0.05]
+      "radius": 0.08942
+    - "center": [-0.108, 0.096, 0.05]
+      "radius": 0.08942
+    - "center": [0.085, -0.125, 0.049]
+      "radius": 0.08885
+    - "center": [0.01, -0.081, 0.05]
+      "radius": 0.08942
+    - "center": [-0.103, -0.112, 0.047]
+      "radius": 0.08716
+    - "center": [0.061, 0.143, 0.056]
+      "radius": 0.08435
+    - "center": [-0.031, 0.152, 0.055]
+      "radius": 0.08435
+    - "center": [0.016, -0.152, 0.047]
+      "radius": 0.0866
+    - "center": [0.003, 0.02, 0.06]
+      "radius": 0.10011
+    - "center": [0.14, -0.044, 0.05]
+      "radius": 0.08942
+    - "center": [0.138, 0.037, 0.05]
+      "radius": 0.08942
+  - shoulder_link:
+    - "center": [-0.004, 0.017, -0.014]
+      "radius": 0.09067
+    - "center": [0.002, -0.01, -0.02]
+      "radius": 0.08467
+    - "center": [0.017, 0.03, 0.001]
+      "radius": 0.08039
+  - upper_arm_link:
+    - "center": [0.001, -0.005, 0.41]
+      "radius": 0.10004
+    - "center": [-0.0, 0.0, 0.201]
+      "radius": 0.09949
+    - "center": [-0.0, -0.005, 0.016]
+      "radius": 0.10004
+    - "center": [0.0, -0.001, 0.306]
+      "radius": 0.09893
+    - "center": [0.0, -0.0, 0.122]
+      "radius": 0.09949
+    - "center": [0.0, 0.0, 0.272]
+      "radius": 0.09949
+  - forearm_link:
+    - "center": [-0.001, 0.01, 0.02]
+      "radius": 0.09308
+    - "center": [-0.0, 0.0, 0.215]
+      "radius": 0.08707
+    - "center": [-0.0, -0.0, 0.128]
+      "radius": 0.08707
+    - "center": [-0.0, -0.0, 0.293]
+      "radius": 0.08707
+    - "center": [-0.001, -0.006, 0.389]
+      "radius": 0.08256
+    - "center": [0.004, 0.023, -0.02]
+      "radius": 0.08106
+  - wrist_1_link:
+    - "center": [0.006, 0.082, -0.007]
+      "radius": 0.07397
+  - wrist_2_link:
+    - "center": [-0.001, -0.01, 0.087]
+      "radius": 0.0739
+    - "center": [0.002, 0.013, 0.1]
+      "radius": 0.07151
+  - wrist_3_link:
+    - "center": [-0.003, 0.085, 0.001]
+      "radius": 0.06428
+  - robotiq_85_left_finger_tip_link:
+    - "center": [-0.003, -0.009, -0.001]
+      "radius": 0.0157
+    - "center": [0.006, -0.003, -0.002]
+      "radius": 0.01361
+    - "center": [0.038, 0.004, 0.007]
+      "radius": 0.01309
+    - "center": [0.017, 0.005, -0.001]
+      "radius": 0.01309
+    - "center": [0.014, 0.005, 0.007]
+      "radius": 0.01309
+    - "center": [0.034, 0.005, -0.0]
+      "radius": 0.01309
+  - robotiq_85_right_finger_tip_link:
+    - "center": [-0.003, -0.008, -0.001]
+      "radius": 0.0157
+    - "center": [0.006, -0.003, -0.002]
+      "radius": 0.01361
+    - "center": [0.038, 0.004, 0.007]
+      "radius": 0.01309
+    - "center": [0.017, 0.005, -0.001]
+      "radius": 0.01309
+    - "center": [0.014, 0.005, 0.007]
+      "radius": 0.01309
+    - "center": [0.034, 0.005, -0.0]
+      "radius": 0.01309
+  - robotiq_85_left_inner_knuckle_link:
+    - "center": [0.025, -0.029, -0.008]
+      "radius": 0.01419
+    - "center": [0.026, -0.024, 0.012]
+      "radius": 0.01419
+  - robotiq_85_right_inner_knuckle_link:
+    - "center": [0.026, -0.024, -0.012]
+      "radius": 0.01419
+    - "center": [0.026, -0.024, 0.012]
+      "radius": 0.01419
+  - robotiq_85_base_link:
+    - "center": [0.021, -0.0, -0.001]
+      "radius": 0.04585
+  - robotiq_85_right_finger_link:
+    - "center": [0.024, -0.003, 0.007]
+      "radius": 0.02009
+    - "center": [0.023, -0.004, -0.002]
+      "radius": 0.02009
+    - "center": [0.021, -0.004, -0.007]
+      "radius": 0.01958
+    - "center": [0.012, -0.002, 0.008]
+      "radius": 0.01856
+  - robotiq_85_left_finger_link:
+    - "center": [0.024, -0.003, 0.007]
+      "radius": 0.02009
+    - "center": [0.023, -0.004, -0.002]
+      "radius": 0.02009
+    - "center": [0.021, -0.004, -0.007]
+      "radius": 0.01958
+    - "center": [0.004, -0.004, 0.002]
+      "radius": 0.01856

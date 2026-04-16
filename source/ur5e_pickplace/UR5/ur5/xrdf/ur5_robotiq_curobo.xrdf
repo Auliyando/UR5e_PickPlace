@@ -1,0 +1,214 @@
+format: "xrdf"
+
+format_version: 1.0
+
+default_joint_positions: 
+  shoulder_pan_joint: -0.0
+  shoulder_lift_joint: -1.5708
+  elbow_joint: 1.5708
+  wrist_1_joint: -1.5708
+  wrist_2_joint: -1.5708
+  wrist_3_joint: -0.0
+  robotiq_85_left_inner_knuckle_joint: -1e-04
+  robotiq_85_right_inner_knuckle_joint: -1e-04
+  robotiq_85_left_knuckle_joint: 0.0
+  robotiq_85_right_knuckle_joint: -1e-04
+  robotiq_85_left_finger_tip_joint: 1e-04
+  robotiq_85_right_finger_tip_joint: 1e-04
+
+cspace: 
+  joint_names: 
+    - "shoulder_pan_joint"
+    - "shoulder_lift_joint"
+    - "elbow_joint"
+    - "wrist_1_joint"
+    - "wrist_2_joint"
+    - "wrist_3_joint"
+  acceleration_limits: [10, 10, 10, 10, 10, 10]
+  jerk_limits: [10000, 10000, 10000, 10000, 10000, 10000]
+
+collision: 
+  geometry: "auto_generated_collision_sphere_group"
+
+self_collision: 
+  geometry: "auto_generated_collision_sphere_group"
+  ignore: 
+    world: 
+      - "base_link"
+    base_link: 
+      - "shoulder_link"
+    shoulder_link: 
+      - "upper_arm_link"
+    upper_arm_link: 
+      - "forearm_link"
+    forearm_link: 
+      - "wrist_1_link"
+    wrist_1_link: 
+      - "wrist_2_link"
+    wrist_2_link: 
+      - "wrist_3_link"
+    wrist_3_link: 
+      - "ee_link"
+      - "tool0"
+    tool0: 
+      - "robotiq_coupler"
+    robotiq_coupler: 
+      - "robotiq_85_base_link"
+    ee_link: 
+      - "tool0"
+
+geometry: 
+  auto_generated_collision_sphere_group: 
+    spheres: 
+      base_link: 
+        - center: [0.008, -0.015, -0.04]
+          radius: 0.1001
+        - center: [0.14, 0.004, -0.05]
+          radius: 0.0894
+        - center: [-0.081, 0.127, -0.05]
+          radius: 0.0894
+        - center: [-0.147, 0.031, -0.05]
+          radius: 0.0894
+        - center: [0.047, 0.096, -0.05]
+          radius: 0.0894
+        - center: [0.039, -0.127, -0.05]
+          radius: 0.0894
+        - center: [-0.086, -0.088, -0.05]
+          radius: 0.0894
+        - center: [0.125, -0.086, -0.048]
+          radius: 0.0877
+        - center: [-0.062, 0.026, -0.05]
+          radius: 0.09
+        - center: [0.109, 0.092, -0.05]
+          radius: 0.0894
+        - center: [-0.047, -0.145, -0.052]
+          radius: 0.0877
+        - center: [0.017, 0.138, -0.05]
+          radius: 0.0894
+        - center: [-0.129, -0.033, -0.05]
+          radius: 0.0894
+        - center: [0.085, -0.002, -0.05]
+          radius: 0.0894
+        - center: [-0.024, 0.078, -0.05]
+          radius: 0.0894
+        - center: [-0.108, 0.096, -0.05]
+          radius: 0.0894
+        - center: [0.085, -0.125, -0.051]
+          radius: 0.0889
+        - center: [0.01, -0.081, -0.05]
+          radius: 0.0894
+        - center: [-0.103, -0.112, -0.053]
+          radius: 0.0872
+        - center: [0.061, 0.143, -0.044]
+          radius: 0.0843
+        - center: [-0.031, 0.152, -0.045]
+          radius: 0.0843
+        - center: [0.016, -0.152, -0.053]
+          radius: 0.0866
+        - center: [0.003, 0.02, -0.04]
+          radius: 0.1001
+        - center: [0.14, -0.044, -0.05]
+          radius: 0.0894
+        - center: [0.138, 0.037, -0.05]
+          radius: 0.0894
+      shoulder_link: 
+        - center: [-0.004, 0.017, -0.014]
+          radius: 0.0907
+        - center: [0.002, -0.01, -0.02]
+          radius: 0.0847
+        - center: [0.017, 0.03, 0.001]
+          radius: 0.0804
+      upper_arm_link: 
+        - center: [0.001, -0.005, 0.41]
+          radius: 0.1
+        - center: [-0.0, 0.0, 0.201]
+          radius: 0.0995
+        - center: [-0.0, -0.005, 0.016]
+          radius: 0.1
+        - center: [0.0, -0.001, 0.306]
+          radius: 0.0989
+        - center: [0.0, -0.0, 0.122]
+          radius: 0.0995
+        - center: [0.0, 0.0, 0.272]
+          radius: 0.0995
+      forearm_link: 
+        - center: [-0.001, 0.01, 0.02]
+          radius: 0.0931
+        - center: [-0.0, 0.0, 0.215]
+          radius: 0.0871
+        - center: [-0.0, -0.0, 0.128]
+          radius: 0.0871
+        - center: [-0.0, -0.0, 0.293]
+          radius: 0.0871
+        - center: [-0.001, -0.006, 0.389]
+          radius: 0.0826
+        - center: [0.004, 0.023, -0.02]
+          radius: 0.0811
+      wrist_1_link: 
+        - center: [0.006, 0.082, -0.007]
+          radius: 0.074
+      wrist_2_link: 
+        - center: [-0.001, -0.01, 0.087]
+          radius: 0.0739
+        - center: [0.002, 0.013, 0.1]
+          radius: 0.0715
+      wrist_3_link: 
+        - center: [-0.003, 0.085, 0.001]
+          radius: 0.0643
+      robotiq_85_left_finger_tip_link: 
+        - center: [-0.003, -0.009, -0.001]
+          radius: 0.0157
+        - center: [0.006, -0.003, -0.002]
+          radius: 0.0136
+        - center: [0.038, 0.004, 0.007]
+          radius: 0.0131
+        - center: [0.017, 0.005, -0.001]
+          radius: 0.0131
+        - center: [0.014, 0.005, 0.007]
+          radius: 0.0131
+        - center: [0.034, 0.005, -0.0]
+          radius: 0.0131
+      robotiq_85_right_finger_tip_link: 
+        - center: [-0.003, -0.008, -0.001]
+          radius: 0.0157
+        - center: [0.006, -0.003, -0.002]
+          radius: 0.0136
+        - center: [0.038, 0.004, 0.007]
+          radius: 0.0131
+        - center: [0.017, 0.005, -0.001]
+          radius: 0.0131
+        - center: [0.014, 0.005, 0.007]
+          radius: 0.0131
+        - center: [0.034, 0.005, -0.0]
+          radius: 0.0131
+      robotiq_85_left_inner_knuckle_link: 
+        - center: [0.025, -0.029, -0.008]
+          radius: 0.0142
+        - center: [0.026, -0.024, 0.012]
+          radius: 0.0142
+      robotiq_85_right_inner_knuckle_link: 
+        - center: [0.026, -0.024, -0.012]
+          radius: 0.0142
+        - center: [0.026, -0.024, 0.012]
+          radius: 0.0142
+      robotiq_85_base_link: 
+        - center: [0.021, -0.0, -0.001]
+          radius: 0.0459
+      robotiq_85_right_finger_link: 
+        - center: [0.024, -0.003, 0.007]
+          radius: 0.0201
+        - center: [0.023, -0.004, -0.002]
+          radius: 0.0201
+        - center: [0.021, -0.004, -0.007]
+          radius: 0.0196
+        - center: [0.012, -0.002, 0.008]
+          radius: 0.0186
+      robotiq_85_left_finger_link: 
+        - center: [0.024, -0.003, 0.007]
+          radius: 0.0201
+        - center: [0.023, -0.004, -0.002]
+          radius: 0.0201
+        - center: [0.021, -0.004, -0.007]
+          radius: 0.0196
+        - center: [0.004, -0.004, 0.002]
+          radius: 0.0186
